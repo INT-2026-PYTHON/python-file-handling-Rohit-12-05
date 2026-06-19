@@ -40,3 +40,22 @@ Explanation:
 =================================================
 
 """
+
+def words_with_all_vowels(filepath):
+    vowels = set('aeiou')
+    count = 0
+
+    with open(filepath, 'r') as file:
+        for line in file:
+            word = line.strip().lower()
+            
+            # If the set of vowels is a subset of the letters in the word
+            if vowels.issubset(set(word)):
+                print(word)
+                count += 1
+                
+    print(f"Total words with all vowels: {count}")
+
+# Run the function
+if __name__ == "__main__":
+    words_with_all_vowels('sowpods.txt')

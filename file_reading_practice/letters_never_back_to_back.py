@@ -53,3 +53,29 @@ Sorted -> ['b', 'd', 'e', 'h', 'k', 'm', 'n',
 =================================================
 
 """
+
+def letters_never_back_to_back(filepath):
+    seen_letters = set()
+    doubled_letters = set()
+
+    with open(filepath, 'r') as file:
+        for line in file:
+            word = line.strip().lower()
+            
+            # 1. Add every letter in the word to our 'seen' set
+            seen_letters.update(word)
+            
+            # 2. Check for back-to-back letters
+            for i in range(len(word) - 1):
+                if word[i] == word[i + 1]:
+                    doubled_letters.add(word[i])
+
+    # 3. Find the difference (letters we saw MINUS letters that doubled)
+    valid_letters = seen_letters - doubled_letters
+    
+    print("Letters that never appear back-to-back:")
+    print(sorted(list(valid_letters)))
+
+# Run the function
+if __name__ == "__main__":
+    letters_never_back_to_back('sowpods.txt')

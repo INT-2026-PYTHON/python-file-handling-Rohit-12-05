@@ -51,3 +51,25 @@ Explanation:
 =================================================
 
 """
+
+def is_palindrome(word):
+    """Helper function: Returns True if word is a palindrome."""
+    # word[::-1] reverses the string
+    return word == word[::-1]
+
+def find_palindromes(filepath):
+    count = 0
+
+    with open(filepath, 'r') as file:
+        for line in file:
+            word = line.strip().lower()
+            
+            if is_palindrome(word):
+                print(word)
+                count += 1
+                
+    print(f"Total palindromes: {count}")
+
+# Run the function
+if __name__ == "__main__":
+    find_palindromes('sowpods.txt')

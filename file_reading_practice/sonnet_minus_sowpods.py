@@ -58,3 +58,28 @@ After sorting -> ['a', 'compare', 'i', 'to'].
 =================================================
 
 """
+
+def unique_sonnet_words(sonnet_file, sowpods_file):
+    # 1. Read SOWPODS into a Set
+    with open(sowpods_file, 'r') as f:
+        # We use a set comprehension to strip newlines and load the set directly
+        sowpods_set = {line.strip().lower() for line in f}
+
+    # 2. Read Sonnet into a Set
+    with open(sonnet_file, 'r') as f:
+        sonnet_set = {line.strip().lower() for line in f}
+
+    # 3. Find words in sonnet but NOT in sowpods
+    unique_words = sonnet_set - sowpods_set
+    
+    # 4. Sort and print
+    sorted_uniques = sorted(list(unique_words))
+    
+    print("Words in sonnet but not in sowpods:")
+    print(sorted_uniques)
+    print(f"Total: {len(sorted_uniques)}")
+
+# Run the function
+if __name__ == "__main__":
+    unique_sonnet_words('sonnet_words.txt', 'sowpods.txt')
+    

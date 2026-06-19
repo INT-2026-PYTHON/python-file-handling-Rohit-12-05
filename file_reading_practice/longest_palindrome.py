@@ -42,3 +42,34 @@ The longest is "malayalam" with 9 characters.
 =================================================
 
 """
+
+def is_palindrome(word):
+    return word == word[::-1]
+
+def longest_palindrome(filepath):
+    max_length = 0
+    longest_words = []
+
+    with open(filepath, 'r') as file:
+        for line in file:
+            word = line.strip().lower()
+            
+            if is_palindrome(word):
+                current_length = len(word)
+                
+                # If we found a NEW longest word, reset the list and update the max
+                if current_length > max_length:
+                    max_length = current_length
+                    longest_words = [word]
+                # If we found a tie, add it to the existing list
+                elif current_length == max_length:
+                    longest_words.append(word)
+
+    print(f"Longest palindrome length: {max_length}")
+    for word in longest_words:
+        print(word)
+
+# Run the function
+if __name__ == "__main__":
+    longest_palindrome('sowpods.txt')
+    
